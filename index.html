@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01 Diamond Shop - tko9797</title>
+    <style>
+        :root {
+            --primary-color: #3e2b85;
+            --accent-color: #f39c12;
+            --bg-color: #f0f2f5;
+            --notice-bg: #fff4e5;
+        }
+        body { font-family: sans-serif; background: var(--bg-color); margin: 0; padding: 0; }
+        .header { background: var(--primary-color); color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; }
+        .container { max-width: 800px; margin: 20px auto; padding: 15px; padding-bottom: 200px; }
+        .section-title { background: #fff; padding: 10px 15px; border-left: 5px solid var(--accent-color); margin-bottom: 15px; font-weight: bold; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+        /* Notice Section */
+        .notice-box {
+            background: var(--notice-bg);
+            border: 1px dashed var(--accent-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #856404;
+        }
+
+        /* Input Section */
+        .input-group {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: var(--primary-color); }
+
+        /* Item Grid */
+        .item-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+            gap: 12px; 
+            margin-bottom: 30px;
+        }
+
+        .card { 
+            background: white; border: 2px solid transparent; border-radius: 12px; 
+            padding: 15px; text-align: center; cursor: pointer; transition: 0.2s; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: relative;
+        }
+        .card:hover { transform: translateY(-3px); border-color: var(--accent-color); }
+        .card.selected { border-color: var(--accent-color); background: #fffef0; }
+        .card.selected::after { content: '✓'; position: absolute; top: 5px; right: 8px; color: var(--accent-color); font-weight: bold; }
+        .card img { width: 45px; height: 45px; margin-bottom: 10px; object-fit: contain; }
+        .card .name { display: block; font-size: 14px; font-weight: bold; color: #333; }
+        .card .price { display: block; font-size: 13px; color: #666; margin-top: 5px; }
+
+        /* Floating Controls */
+        .floating-controls { 
+            position: fixed; bottom: 0; left: 0; right: 0; 
+            background: white; padding: 15px; 
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.15); 
+            display: none; z-index: 1000; border-radius: 20px 20px 0 0;
+        }
+        .controls-inner { max-width: 800px; margin: auto; }
+        .info-text { text-align: center; margin-bottom: 10px; font-weight: bold; color: var(--primary-color); }
+        .qty-box { display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 15px; }
+        .qty-btn { background: var(--primary-color); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; font-size: 14px; }
+        .copy-btn { background: #eee; color: #333; }
+        .shop-btn { background: #0088cc; color: white; }
+
+        @media (max-width: 480px) { .item-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+<div class="header">01 MLBB Top-up Shop</div>
+
+<div class="container">
+    
+    <div class="section-title">📢 အသိပေးချက်</div>
+    <div class="notice-box">
+        • ID နှင့် Server ကို မှန်ကန်စွာ ဖြည့်သွင်းပေးပါ။<br>
+        • ငွေလွှဲပြီးပါက Telegram တွင် Screenshot ပို့ပေးရန် မမေ့ပါနှင့်။<br>
+        • ဝယ်ယူလိုသည်ကိုရွေးချယ်ပြီး Copy ကိုအရင်နိပ်ပါ ပြီးမှ Shopကိုနိပ်ပါ။
+    </div>
+
+    <div class="section-title">အချက်အလက် ဖြည့်သွင်းရန်</div>
+    <div class="input-group">
+        <input type="text" id="user-info" placeholder="ID (Server) ရိုက်ထည့်ပါ ဥပမာ - 12345678 (1234)">
+    </div>
+
+    <div class="section-title">ဝယ်ယူလိုသော Diamond နှင့် Pass ကိုရွေးချယ်ပါ</div>
+    <div class="item-grid">
+        <div class="card" onclick="selectItem('Weekly Pass', 6500)">
+            <img src="images (4).jpeg" alt="Pass">
+            <span class="name">Weekly Pass</span>
+            <span class="price">6,500 Ks</span>
+        </div>
+        <div class="card" onclick="selectItem('86 Diamonds', 5300)">
+            <img src="images (5).jpeg" alt="Diamond">
+            <span class="name">86 Diamonds</span>
+            <span class="price">5,300 Ks</span>
+        </div>
+        <div class="card" onclick="selectItem('172 Diamonds', 10800)">
+            <img src="images (5).jpeg" alt="Diamond">
+            <span class="name">172 Diamonds</span>
+            <span class="price">10,800 Ks</span>
+        </div>
+        <div class="card" onclick="selectItem('257 Diamonds', 15500)">
+            <img src="images (5).jpeg" alt="Diamond">
+            <span class="name">257 Diamonds</span>
+            <span class="price">15,500 Ks</span>
+        </div>
+        <div class="card" onclick="selectItem('514 Diamonds', 31000)">
+            <img src="images (5).jpeg" alt="Diamond">
+            <span class="name">514 Diamonds</span>
+            <span class="price">31,000 Ks</span>
+        </div>
+        <div class="card" onclick="selectItem('Twilight Pass', 37000)">
+            <img src="images (5).jpeg" alt="Twilight">
+            <span class="name">Twilight Pass</span>
+            <span class="price">37,000 Ks</span>
+        </div>
+    </div>
+</div>
+
+<div id="controls" class="floating-controls">
+    <div class="controls-inner">
+        <div class="info-text">
+            <span id="selected-display">Item</span>: <span id="total-price">0</span> Ks
+        </div>
+        <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty(-1)">-</button>
+            <span id="qty-val" style="font-size: 20px; font-weight: bold;">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <div class="btn-group">
+            <button class="btn copy-btn" onclick="copyOrder()">📋 Copy စာသားယူမည်</button>
+            <button class="btn shop-btn" onclick="openTelegram()">🛒 Shop (Telegram DM)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentItem = { name: '', price: 0, qty: 1 };
+    const telegramUsername = "tko9797"; 
+
+    function selectItem(name, price) {
+        currentItem.name = name;
+        currentItem.price = price;
+        currentItem.qty = 1;
+        
+        document.getElementById('selected-display').innerText = name;
+        document.getElementById('qty-val').innerText = "1";
+        document.getElementById('controls').style.display = 'block';
+        updateTotal();
+
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+        event.currentTarget.classList.add('selected');
+    }
+
+    function changeQty(amt) {
+        if (currentItem.qty + amt > 0) {
+            currentItem.qty += amt;
+            document.getElementById('qty-val').innerText = currentItem.qty;
+            updateTotal();
+        }
+    }
+
+    function updateTotal() {
+        let total = currentItem.price * currentItem.qty;
+        document.getElementById('total-price').innerText = total.toLocaleString();
+    }
+
+    function getOrderText() {
+        let total = currentItem.price * currentItem.qty;
+        let userInfo = document.getElementById('user-info').value.trim();
+        
+        let text = `--- New Order ---\n`;
+        text += `Item: ${currentItem.qty} × ${currentItem.name}\n`;
+        text += `Total: ${total.toLocaleString()} Ks\n`;
+        text += `ID/Server: ${userInfo ? userInfo : "မဖြည့်သွင်းထားပါ"}`;
+        return text;
+    }
+
+    function copyOrder() {
+        const text = getOrderText();
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Order ကို Copy ကူးပြီးပါပြီ။");
+        });
+    }
+
+    function openTelegram() {
+        const userInfo = document.getElementById('user-info').value.trim();
+        if (!userInfo) {
+            alert("ကျေးဇူးပြု၍ ID (Server) အရင်ဖြည့်ပေးပါ။");
+            return;
+        }
+
+        const text = encodeURIComponent("Order တင်လိုပါသည်။\n\n" + getOrderText());
+        const directUrl = `tg://resolve?domain=${telegramUsername}&text=${text}`;
+        const webUrl = `https://t.me/${telegramUsername}?text=${text}`;
+        
+        window.location.href = directUrl;
+        setTimeout(() => {
+            window.location.href = webUrl;
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
